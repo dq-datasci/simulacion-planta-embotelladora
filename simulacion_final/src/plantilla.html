@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEB · Simulación 3D de planta · Optimización Empresarial III</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Presentación">
+  <div class="caja">
+    <small class="inst">Optimización Empresarial III · Universidad Privada del Valle · Proyecto final</small>
+    <h1>Simulación 3D de una planta cervecera</h1>
+    <p class="sub">Línea de envasado y despacho de la PEB · Simulación de eventos discretos aplicada a las Unidades 1 a 6</p>
+    <p class="quien">Estudiante: <b>{{AUTOR}}</b> · Docente: <b>{{DOCENTE}}</b> · {{FECHA}}</p>
+    <div class="fichas">
+      <div><b>Modelo en vivo</b><span>9 máquinas, cintas, montacargas y camiones movidos por eventos discretos (U1)</span></div>
+      <div><b>Azar validado</b><span>Generador Blum-Blum-Shub y seis pruebas estadísticas (U2–U3)</span></div>
+      <div><b>Variables de la PEB</b><span>Distribuciones ajustadas y generadas paso a paso (U4–U5)</span></div>
+      <div><b>Decisiones</b><span>Réplicas, intervalos de confianza y escenarios con números comunes (U6)</span></div>
+    </div>
+    <div id="introCarga"><i></i> Cargando la planta…</div>
+    <div id="introBotones" style="display:none"><button id="iTour" class="prim"></button><button id="iExplorar">Explorar la planta</button><button id="iAyuda">Ayuda y glosario</button></div>
+    <p class="nota">Planta genérica ilustrativa · parámetros supuestos con fines didácticos · Enter: recorrido · Esc: explorar</p>
+  </div>
+</div>
+<canvas id="c3d" tabindex="0" aria-label="Planta PEB en 3D"></canvas>
+<div id="labs"></div>
+<header id="top">
+  <div id="marca"><b>PEB <span>· Simulación 3D de planta</span></b><small>Optimización Empresarial III · Univalle · {{AUTOR}}</small></div>
+  <div class="grp"><label>Vista</label>
+    <button data-v="exterior" class="on">Exterior</button><button data-v="aerea">Aérea</button><button data-v="envasado">Envasado</button>
+    <button data-v="llenadora">Llenadora</button><button data-v="elaboracion">Elaboración</button><button data-v="despacho">Despacho</button>
+    <button data-v="pie">A pie</button><button data-v="sigue">Seguir camión</button><button data-v="dron">Dron</button>
+    <button id="bTecho">Quitar techos</button><button id="bEtiq" class="on">Etiquetas</button></div>
+  <div class="grp"><button id="bTour" class="prim">▶ Recorrido guiado</button></div>
+  <span id="esp"></span>
+  <div class="grp"><label>Escenario</label><select id="selEsc"></select></div>
+  <div class="grp"><button id="bPausa">Pausa</button>
+    <select id="selVel" aria-label="Velocidad"><option value="0.25">0.25 min/s</option><option value="1">1 min/s</option><option value="5" selected>5 min/s</option><option value="20">20 min/s</option><option value="60">60 min/s</option></select>
+    <button id="bReini">Reiniciar</button></div>
+  <div class="grp"><button id="bCal" class="on" title="Sombras y antialias">Calidad alta</button><button id="rec">● Grabar</button><button id="bXls">Exportar a Excel</button></div>
+</header>
+<div id="leyenda"><span><i class="dot" style="background:var(--proc)"></i>Procesando</span><span><i class="dot" style="background:var(--hambre)"></i>Sin cajas</span><span><i class="dot" style="background:var(--bloq)"></i>Bloqueada</span><span><i class="dot" style="background:var(--falla)"></i>En falla</span><span><i class="dot" style="background:#7fa6c9;border-radius:2px"></i>Caja de vacíos</span><span><i class="dot" style="background:#b9dccb"></i>Botella vacía</span><span><i class="dot" style="background:#7a3b10"></i>Botella llena</span><span><i class="dot" style="background:#d9822b;border-radius:2px"></i>Caja llena</span></div>
+<div id="hud"></div>
+<button id="abrirPanel">☰ Panel de análisis</button>
+<aside id="panel" aria-label="Panel de análisis"><button id="pcerrar">✕</button><div id="tabs"></div><div id="pcuerpo"></div></aside>
+<section id="tour" aria-live="polite"></section>
+<div id="aviso">ESCENA ILUSTRATIVA · PARÁMETROS SUPUESTOS · NO REPRESENTA UNA PLANTA REAL</div>
+<script>{{THREE}}</script>
+<script>{{XLSX}}</script>
+<script>{{MODELO}}</script>
+<script>{{ESCENA}}</script>
+<script>window.RECORRIDO = {{RECORRIDO}}; window.AUTOR = {{AUTOR_JSON}};</script>
+<script>{{UI}}</script>
+<script>{{AYUDA}}</script>
+<script>{{EXTRAS}}</script>
+<script>{{PROYECTO}}</script>
+</body>
+</html>

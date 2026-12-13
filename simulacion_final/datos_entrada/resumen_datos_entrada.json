@@ -1,0 +1,117 @@
+[
+ {
+  "clave": "tbfLlen",
+  "archivo": "llenadora_tiempo_entre_fallas.csv",
+  "area": "Llenadora-coronadora",
+  "variable": "Tiempo entre fallas (C4)",
+  "distribucion": "Weibull",
+  "metodo": "Transformada inversa",
+  "parametros": {
+   "k": 1.6,
+   "eta": 150
+  },
+  "n": 1000,
+  "media": 138.3139412,
+  "desv": 85.61477136630599,
+  "minimo": 0.5747,
+  "maximo": 522.8678,
+  "media_teorica": 134.4861420084897,
+  "desv_teorica": 86.05839456356148
+ },
+ {
+  "clave": "repLlen",
+  "archivo": "llenadora_tiempo_reparacion.csv",
+  "area": "Llenadora-coronadora",
+  "variable": "Tiempo de reparación (C3)",
+  "distribucion": "Log-logística",
+  "metodo": "Transformada inversa",
+  "parametros": {
+   "alfa": 2.71,
+   "beta": 10.68
+  },
+  "n": 1000,
+  "media": 12.8790417,
+  "desv": 9.142333879243893,
+  "minimo": 1.1717,
+  "maximo": 73.9919,
+  "media_teorica": 13.508776615218098,
+  "desv_teorica": 13.348430535949799
+ },
+ {
+  "clave": "repLav",
+  "archivo": "lavadora_tiempo_reparacion.csv",
+  "area": "Lavadora de botellas",
+  "variable": "Tiempo de reparación",
+  "distribucion": "Lognormal",
+  "metodo": "Box-Muller + exponencial",
+  "parametros": {
+   "media": 15,
+   "desv": 6
+  },
+  "n": 1000,
+  "media": 15.0142713,
+  "desv": 5.779915013285845,
+  "minimo": 3.7281,
+  "maximo": 46.2011,
+  "media_teorica": 15,
+  "desv_teorica": 6
+ },
+ {
+  "clave": "repPal",
+  "archivo": "paletizadora_despeje_atascos.csv",
+  "area": "Paletizadora",
+  "variable": "Despeje manual de atascos",
+  "distribucion": "Triangular",
+  "metodo": "Transformada inversa por tramos",
+  "parametros": {
+   "a": 1,
+   "c": 3,
+   "b": 8
+  },
+  "n": 1000,
+  "media": 3.9751368,
+  "desv": 1.4821443785963515,
+  "minimo": 1.045,
+  "maximo": 7.8954,
+  "media_teorica": 4.0,
+  "desv_teorica": 1.4719601443879744
+ },
+ {
+  "clave": "viaje",
+  "archivo": "montacargas_tiempo_viaje.csv",
+  "area": "Montacargas internos",
+  "variable": "Viaje paletizadora → almacén",
+  "distribucion": "Erlang",
+  "metodo": "Convolución (suma de 2 exponenciales)",
+  "parametros": {
+   "k": 2,
+   "media": 1.8
+  },
+  "n": 1000,
+  "media": 1.8293692,
+  "desv": 1.3065359243637402,
+  "minimo": 0.0135,
+  "maximo": 10.9242,
+  "media_teorica": 1.8,
+  "desv_teorica": 1.2727922061357855
+ },
+ {
+  "clave": "carga",
+  "archivo": "despacho_tiempo_carga.csv",
+  "area": "Despacho y andenes",
+  "variable": "Carga de un camión (C2)",
+  "distribucion": "Normal",
+  "metodo": "Box-Muller",
+  "parametros": {
+   "mu": 11.97,
+   "sigma": 1.01
+  },
+  "n": 1000,
+  "media": 11.9513925,
+  "desv": 1.00751469470862,
+  "minimo": 8.4715,
+  "maximo": 14.9776,
+  "media_teorica": 11.97,
+  "desv_teorica": 1.01
+ }
+]

@@ -1,0 +1,248 @@
+[
+ {
+  "titulo": "Bienvenida: la planta PEB en 3D",
+  "unidades": [
+   "U1",
+   "U6"
+  ],
+  "vista": "exterior",
+  "texto": "Esta es una <b>planta cervecera ilustrativa</b> de la PEB: elaboración, envasado, almacén y despacho. Todo lo que se mueve está gobernado por un <b>modelo de simulación de eventos discretos</b> que se ejecuta en vivo. Las cifras son supuestos didácticos, no datos reales de la empresa.",
+  "notas": "Presentarse. Explicar que la simulación junta el trabajo de todo el semestre: el sistema y sus elementos (U1), el generador de números pseudoaleatorios (U2) validado con pruebas (U3), las variables aleatorias de la PEB (U4), los métodos para generarlas (U5) y el análisis de resultados (U6). Aclarar que la planta es genérica y los parámetros son supuestos, igual que en las tareas anteriores. Mostrar que se puede girar, acercar y quitar techos.",
+  "duracion": 50
+ },
+ {
+  "titulo": "Elaboración: silos y cocimiento",
+  "unidades": [
+   "U1"
+  ],
+  "vista": "elaboracion",
+  "texto": "La malta y los adjuntos se almacenan en <b>silos</b>, se muelen y pasan al <b>cocimiento</b>: macerador, filtro lauter, olla de hervor con lúpulo y whirlpool. Es un proceso <b>por lotes</b> y de dinámica continua (temperaturas, tiempos de hervor).",
+  "notas": "Conectar con la Unidad 1: clasificación de los modelos (continuos y discretos, estáticos y dinámicos). Recordar que en la tarea de la U1 definimos la frontera del sistema: el cocimiento, la fermentación y la maduración quedan FUERA del modelo SED porque son procesos químicos continuos; aquí se muestran como contexto. La simulación de eventos discretos se aplica donde el estado cambia en instantes puntuales: la línea de envasado y el despacho.",
+  "duracion": 45
+ },
+ {
+  "titulo": "Fermentación, maduración y cerveza filtrada",
+  "unidades": [
+   "U1"
+  ],
+  "vista": "fermentacion",
+  "texto": "Los <b>tanques cilindrocónicos</b> fermentan y maduran la cerveza durante días. Después se <b>filtra</b> y se guarda en los tanques de cerveza filtrada (<b>BBT</b>). Desde ahí, el rack de tuberías alimenta a la llenadora: es el <b>límite de entrada</b> del modelo.",
+  "notas": "Señalar el rack de tuberías que va de los BBT al edificio de envasado. En la U1 lo llamamos límite inicial del sistema: suministro de cerveza filtrada desde los BBT y pallets de botellas retornables en la despaletizadora. Suponemos que la cerveza nunca falta (el modelo no lo limita).",
+  "duracion": 30
+ },
+ {
+  "titulo": "Línea de envasado: el sistema que se simula",
+  "unidades": [
+   "U1"
+  ],
+  "vista": "envasado",
+  "panel": "planta",
+  "texto": "Nueve estaciones en <b>forma de U</b> (la propuesta de layout de la U1): despaletizadora → lavadora → inspector de vacías → <b>llenadora-coronadora</b> → pasteurizador → etiquetadora → inspector de llenado → encajonadora → paletizadora. Las <b>cajas</b> son las entidades; las cintas acumulan cajas entre máquinas. La luz de cada máquina muestra su estado: <span class='c-proc'>procesando</span>, <span class='c-hambre'>sin cajas</span>, <span class='c-bloq'>bloqueada</span>, <span class='c-falla'>en falla</span>.",
+  "notas": "Elementos del sistema (U1): entidades (caja de 12 botellas de 620 mL), atributos (botellas buenas, mL de cada botella, hora de ingreso), localizaciones (máquinas y cintas), recursos (montacargas, andenes, técnicos), eventos (entrada, salida, falla, reparación, llegada de camión), reloj y lista de eventos futuros. Mostrar el panel 'Planta' con el estado de cada máquina en vivo. El reloj no avanza segundo a segundo: salta al siguiente evento (avance al próximo evento). Mostrar en la parte inferior el contador de eventos y el tamaño de la lista de eventos futuros.",
+  "duracion": 90,
+  "foco": {
+   "ui": [
+    "#hud .k.reloj"
+   ]
+  }
+ },
+ {
+  "titulo": "A pie frente a la llenadora: el corazón de la línea",
+  "unidades": [
+   "U4",
+   "U5"
+  ],
+  "vista": "llenadora",
+  "texto": "Bajamos al piso de la planta. Frente a la máquina, su <b>pantalla del operador</b> muestra el estado en vivo. La llenadora llena 50 cajas por minuto (600 botellas/min). Sus paradas siguen las variables de la Unidad 4: <b>tiempo entre fallas Weibull</b> (forma k = 1.6: desgaste, C4) y <b>tiempo de reparación log-logística</b> (α = 2.71, β = 10.68 min, C3). Cada botella recibe un <b>contenido neto N(622, 2) mL</b> (C5).",
+  "notas": "La cámara baja a la altura de una persona (vista a pie). Señalar la pantalla de la máquina y el tablero de producción de la pared. U4: por qué cada distribución (Weibull por el eslabón más débil, log-logística por efectos multiplicativos en las reparaciones, normal por el teorema central del límite en la dosificación). U5: cómo se genera cada una: Weibull y la log-logística por TRANSFORMADA INVERSA (despejar x de F(x) = r), la normal por BOX-MULLER. Abrir el panel 'U4·U5 Variables' y mostrar el histograma generado contra la curva teórica. Si coincide con la reparación de una falla, señalar el halo rojo y al operario que se acerca a la máquina. La tabla de variables (C3, C4, C5) se abre en la parada siguiente.",
+  "duracion": 95,
+  "pie": 3,
+  "foco": {
+   "maq": [
+    3
+   ]
+  }
+ },
+ {
+  "titulo": "Control de calidad: inspectores EBI y FBI",
+  "unidades": [
+   "U4",
+   "U5"
+  ],
+  "vista": "envasado",
+  "panel": "variables",
+  "texto": "El inspector de vacías rechaza cada botella con probabilidad <b>p = 0.005</b> (Bernoulli, D2). El inspector de llenado rechaza las botellas fuera de <b>617–627 mL</b>: con N(622, 2) eso es cerca del 1.2 %. La <b>calidad</b> entra en el OEE de la llenadora.",
+  "notas": "D2 es Bernoulli: no necesita prueba de bondad de ajuste, se verifica que p sea estable. Se genera comparando r con p (U5). Para el contenido: P(X < 617) = P(Z < −2.5) ≈ 0.62 % y lo mismo por arriba. El OEE = disponibilidad × rendimiento × calidad se calcula en vivo en el panel 'Planta'. El panel U4·U5 muestra la tabla de todas las variables: señalar C3, C4, C5 y D2.",
+  "duracion": 60,
+  "foco": {
+   "maq": [
+    2,
+    6
+   ],
+   "ui": [
+    "#hud .k.oee"
+   ]
+  }
+ },
+ {
+  "titulo": "El cuello de botella: ¿qué máquina manda en la línea?",
+  "unidades": [
+   "U1",
+   "U6"
+  ],
+  "vista": "envasado",
+  "calor": "activo",
+  "foco": {
+   "maq": [
+    3
+   ],
+   "ui": [
+    "#calorPanel"
+   ]
+  },
+  "texto": "Con el <b>mapa de calor</b>, cada máquina muestra su <b>% de tiempo activo</b> (procesando o en falla). La que más trabaja es el <b>cuello de botella</b>: la llenadora, la más lenta de la línea (50 cajas/min). Las máquinas anteriores pasan tiempo <span class='c-bloq'>bloqueadas</span> y las posteriores <span class='c-hambre'>sin cajas</span>: mejorar cualquier otra máquina no aumenta la producción.",
+  "notas": "Método del periodo activo: el recurso que pasa más tiempo activo, es decir que no espera a nadie, es la restricción. En el panel del mapa, cambiar a 'Tiempo bloqueada': se encienden las máquinas anteriores a la llenadora. Cambiar a 'Tiempo sin cajas': se encienden las posteriores. Esto justifica que el OEE se mida en la llenadora y que el escenario B ataque sus fallas.",
+  "duracion": 70
+ },
+ {
+  "titulo": "¿De dónde sale el azar? El generador BBS",
+  "unidades": [
+   "U2",
+   "U3"
+  ],
+  "vista": "aerea",
+  "panel": "numeros",
+  "texto": "Cada número aleatorio de la planta sale del generador <b>Blum, Blum y Shub</b> de la tarea de la U3: X<sub>i+1</sub> = X<sub>i</sub>² mod m, con p = 20 543, q = 20 663 y semilla <b>X₀ = 1886</b>. Antes de usarlo, sus r<sub>i</sub> pasan las pruebas de medias, varianza, Chi-cuadrada, Kolmogorov-Smirnov y corridas.",
+  "notas": "U2: BBS es un generador congruencial no lineal; p y q son primos seguros con p ≡ q ≡ 3 (mod 4), y se descartan los 10 primeros valores (calentamiento), igual que en la tarea. Cada fuente aleatoria (llegadas, cargas, fallas de cada máquina, contenido, inspección) tiene su propia corriente y su propia semilla. U3: abrir el panel 'U2·U3 Números' y correr las pruebas con otra semilla en vivo. Si una prueba falla, no se usa el generador.",
+  "duracion": 75,
+  "foco": {
+   "ui": [
+    "#nprobar"
+   ]
+  }
+ },
+ {
+  "titulo": "Paletizado y almacén de producto terminado",
+  "unidades": [
+   "U4",
+   "U5"
+  ],
+  "vista": "almacen",
+  "texto": "Cada <b>80 cajas</b> forman un pallet. Tres montacargas internos lo llevan al almacén; cada viaje dura un tiempo <b>Erlang (k = 2, media 1.8 min)</b>. Los pallets del almacén son el inventario que alimenta al despacho.",
+  "notas": "La Erlang se genera por CONVOLUCIÓN: la suma de k exponenciales (U5), cada una por transformada inversa. Señalar los pallets en los racks: suben con la producción y bajan con la carga de camiones. Si los montacargas no dan abasto, la paletizadora se bloquea y el bloqueo se propaga hacia atrás por la línea (se ve en las luces azules).",
+  "duracion": 55,
+  "foco": {
+   "maq": [
+    8
+   ]
+  }
+ },
+ {
+  "titulo": "Despacho: camiones, andenes y colas",
+  "unidades": [
+   "U1",
+   "U4",
+   "U5"
+  ],
+  "vista": "despacho",
+  "texto": "Los camiones llegan con tiempos <b>exponenciales de media 1.60 min</b> (C1), es decir, unos <b>37.5 por hora con conteos Poisson</b> (D1). Cada pedido sigue una <b>distribución empírica</b> de cajas (D8) y la carga dura <b>N(11.97, 1.01) min</b> (C2). Hay 12 andenes y 9 montacargas de despacho: si no hay montacargas libre, el camión espera en el patio.",
+  "notas": "Es un sistema de colas: llegadas aleatorias, servidores (montacargas), disciplina FIFO. La D8 empírica se genera por transformada inversa sobre la acumulada de frecuencias (U5). Usar la vista 'Seguir camión' para acompañar a un camión desde la portería hasta el andén. Mostrar en el panel 'Planta' la cola de camiones y la espera media.",
+  "duracion": 65,
+  "foco": {
+   "ui": [
+    "#hud .k:nth-child(4)"
+   ]
+  }
+ },
+ {
+  "titulo": "Unidad 6 · Réplicas de un turno e intervalos de confianza",
+  "unidades": [
+   "U6"
+  ],
+  "vista": "exterior",
+  "panel": "u6",
+  "u6": "terminal",
+  "texto": "Un turno de 8 horas es una <b>simulación terminal</b>: empieza con la línea vacía y termina a las 8 h. Corremos <b>r = 15 réplicas</b> con semillas distintas y estimamos la producción con dos intervalos: <b>t de Student</b> x̄ ± t<sub>α/2, r−1</sub>·S/√r y <b>Tchebycheff</b> x̄ ± S/√(r·α).",
+  "notas": "Las réplicas se corren solas al llegar a esta parada (unos segundos). Explicar la tabla de réplicas (cada fila es un turno completo), la gráfica de producción acumulada de las 15 réplicas y la gráfica con el IC. El intervalo de Tchebycheff es más ancho porque no supone normalidad. Leer la conclusión: 'con 95 % de confianza, la producción media del turno está entre ... y ... hL'. Mostrar la tabla de la rúbrica (lotes, ρ, Lq y Wq de la llenadora), el Shapiro-Wilk, el r necesario y, si se cargaron los datos, el botón de validación teórico vs. datos cargados.",
+  "duracion": 125,
+  "auto": true,
+  "foco": {
+   "ui": [
+    "#pcuerpo .conclusion"
+   ]
+  }
+ },
+ {
+  "titulo": "Unidad 6 · Estado estable y longitud de la réplica",
+  "unidades": [
+   "U6"
+  ],
+  "vista": "envasado",
+  "panel": "u6",
+  "u6": "noterminal",
+  "texto": "Si la planta trabaja sin parar, es una <b>simulación no terminal</b>. Las primeras horas son de <b>calentamiento</b> (el pasteurizador tarda 45 min en entregar la primera caja) y se descartan. Con una corrida piloto se calcula cuántas horas simular: <b>n = (S·Z/e)²</b>, <b>n = (S·t/e)²</b> o <b>n = (1/α)(S/e)²</b>.",
+  "notas": "En la gráfica de producción por hora se ve que la primera hora sale casi en cero: ese es el sesgo inicial. Se descarta el calentamiento, se toma una muestra piloto de n' horas, se calcula S y se aplica la fórmula según lo que se sabe: Z si σ es conocida, t si se estima con el piloto, Tchebycheff si no se puede suponer normalidad (siempre da el n más grande). Redondear siempre hacia arriba.",
+  "duracion": 95,
+  "auto": true,
+  "foco": {
+   "ui": [
+    "#pcuerpo .conclusion"
+   ]
+  }
+ },
+ {
+  "titulo": "Unidad 6 · Comparación de escenarios",
+  "unidades": [
+   "U6",
+   "U5"
+  ],
+  "vista": "aerea",
+  "panel": "u6",
+  "u6": "escenarios",
+  "texto": "Cinco alternativas, cada una con 15 réplicas: <b>A</b> operación actual, <b>B</b> mantenimiento preventivo de la llenadora, <b>C</b> un montacargas más en despacho, <b>D</b> demanda alta y <b>E</b> llenadora más rápida (55 cajas/min). Todas usan los <b>mismos números aleatorios</b> en cada réplica, así la diferencia se debe al cambio y no al azar. B y E atacan el cuello de botella: se comparan con intervalos de confianza y con su <b>costo</b>.",
+  "notas": "Números aleatorios comunes = técnica de reducción de varianza (U5.4). Para cada escenario se calcula la diferencia con A réplica por réplica y su IC: si el intervalo no contiene el cero, la diferencia es estadísticamente significativa. Lectura esperada: B sube la producción del turno; C baja la espera de los camiones; D casi triplica la espera y el almacén termina unas 2 000 cajas más bajo. Recomendación a la gerencia según los resultados. Bajar hasta la tabla de costos: E maximiza los lotes; B es la mejora más barata por lote adicional; la decisión depende de los costos supuestos (se pueden editar en vivo).",
+  "duracion": 120,
+  "auto": true,
+  "foco": {
+   "ui": [
+    "#pcuerpo .conclusion"
+   ]
+  }
+ },
+ {
+  "titulo": "¿Qué pasaría si…? Tu propio escenario",
+  "unidades": [
+   "U6",
+   "U5"
+  ],
+  "vista": "envasado",
+  "panel": "u6",
+  "u6": "propio",
+  "propio": {
+   "velLlenadora": 58,
+   "llenadoraEta": 300,
+   "montacargasInternos": 1
+  },
+  "auto": true,
+  "foco": {
+   "ui": [
+    "#pcuerpo [data-ay=concl_propio]"
+   ]
+  },
+  "texto": "Con las <b>palancas</b> del panel cualquiera arma su escenario y lo compara con A. Ejemplo: una llenadora más rápida (58 cajas/min) y con menos fallas (η = 300), pero con <b>un solo montacargas interno</b>. La producción <b>cae a la mitad</b>: el <b>cuello de botella se trasladó</b> a los montacargas. Mejorar una máquina solo sirve si es la restricción.",
+  "notas": "El panel corre 15 réplicas de A y del escenario con números aleatorios comunes y escribe la conclusión. Mostrar los veredictos y las gráficas de diferencias réplica por réplica. Opcional: 'Ver tu escenario en el 3D' con el mapa de calor encendido para ver a los montacargas como cuello de botella; después volver el selector de escenario a A. Invitar al docente a proponer un cambio y correrlo en vivo.",
+  "duracion": 90
+ },
+ {
+  "titulo": "Cierre: servicios de planta y conclusiones",
+  "unidades": [
+   "U1",
+   "U6"
+  ],
+  "vista": "servicios",
+  "panel": "u1",
+  "texto": "Calderas, planta de CO₂, tratamiento de agua y PTAR completan la planta. El estudio siguió los <b>10 pasos</b> de la U1: del sistema y el modelo base a la verificación, los escenarios, el análisis con réplicas y la documentación. Todos los resultados se pueden <b>exportar a Excel</b>.",
+  "notas": "Repasar los 10 pasos (panel 'U1 Modelo'). Conclusiones: (1) la variabilidad (fallas, reparaciones, llegadas) cambia el resultado frente a un cálculo con promedios; (2) el IC dice cuánto confiar en la estimación; (3) la comparación con números comunes permite decidir. Limitaciones: parámetros supuestos; el siguiente paso sería levantar datos reales y validar. Mostrar el botón 'Exportar a Excel' y agradecer.",
+  "duracion": 65
+ }
+]
